@@ -80,3 +80,5 @@ server {
         return 301 https://login.plex-domain.com$request_uri;
 }
 ```
+## Step 3
+Add login.plex-domain.com to your Domain Provider DNS and point it to this machines external IP Address.
