@@ -9,7 +9,7 @@ Install the following applications before proceeding with this guide:
 > Guide: [How to Install Docker - Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
 
 # Getting Started
-We will begin by running the following command to Download, Configure, and Start the Docker Container to run SSO:
+We will begin by running the following command to Download, Configure, and Start the Docker Container to run PlexSSOv2:
 ```bash
 docker run -p 4200:4200/tcp \
 --name plexsso \
