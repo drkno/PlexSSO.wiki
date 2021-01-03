@@ -77,6 +77,6 @@ server {
 server {
         server_name login.plex-domain.com;
         listen 80;
-        return 301 https://login.limitless-server.com$request_uri;
+        return 301 https://login.plex-domain.com$request_uri;
 }
 ```
