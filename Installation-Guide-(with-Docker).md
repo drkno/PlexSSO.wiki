@@ -8,7 +8,7 @@ Install the following applications before proceeding with this guide:
 * Docker: `sudo snap install docker` 
 > Guide: [How to Install Docker](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
 * Nano: `sudo apt install nano`
-> Guide: [The Begineer's Guide to Nano](https://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/)
+> Guide: [The Beginner's Guide to Nano](https://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/)
 # Getting Started
 ## Step 1
 We will begin by running the following command to Download, Configure, and Start the Docker Container to run PlexSSOv2:
