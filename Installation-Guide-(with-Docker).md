@@ -1,5 +1,5 @@
 # Introduction
-The following examples will be using Ubuntu 18.04 to deploy PlexSSOv2 to allow Single Sign-On Authentication to your applications.
+The following example(s) will be using Ubuntu 18.04 to deploy PlexSSOv2 to allow Single Sign-On Authentication to your applications.
 
 # Prerequisites
 Install the following applications before proceeding with this guide:
