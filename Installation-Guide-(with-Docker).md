@@ -25,7 +25,7 @@ docker run -p 4200:4200/tcp \
 * **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.plex-domain.com)**.
 
 ## Step 2
-We will be editing the Nginx Configuration with nano:
+Edit the Nginx Configuration with nano:
 ```bash
 nano /etc/nginx/sites-enabled/default
 ```
