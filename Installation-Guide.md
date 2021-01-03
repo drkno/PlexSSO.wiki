@@ -12,4 +12,4 @@ Install the following applications before proceeding with this guide:
 We will begin by running the following command:\
 `docker run -p 4200:4200/tcp --name plexsso -ti drkno/plexsso:latest --server 9ma2s71x24374b863a228hu4a0cb8551428c7eed --cookie-domain .plex-domain.com`
 > **Replace `--server` with your own Plex Server Machine Identifier. (http://plex-server:32400/ - machineIdentifier="x")**\
-> **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.plex-server.com)**.
+> **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.plex-domain.com)**.
