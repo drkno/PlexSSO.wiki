@@ -9,4 +9,7 @@ Install the following applications before proceeding with this guide:
 Guide: [How to Install Nginx - Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04-quickstart)\
 Guide: [How to Install Docker - Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
 
-We will begin by 
+We will begin by running the following command:\
+`docker run -p 4200:4200/tcp --name plexsso -ti drkno/plexsso:latest --server 9ma2s71x24374b863a228hu4a0cb8551428c7eed --cookie-domain .plex-server.com`
+> **Replace `--server` with your own Plex Server Machine Identifier**\
+> **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.plex-server.com)**.
