@@ -81,4 +81,4 @@ server {
 }
 ```
 ## Step 3
-Add login.plex-domain.com to your Domain Provider DNS and point it to this machines external IP Address.
+Add **login.plex-domain.com** to your Domain Provider DNS and point it to this machines external IP Address.
