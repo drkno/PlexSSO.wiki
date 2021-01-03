@@ -30,7 +30,7 @@ We will be editing the Nginx Configuration with nano:
 nano /etc/nginx/sites-enabled/default
 ```
 Add the following server block to your Nginx Configuration:
-### Cloudflare Configuration
+### Cloudflare Nginx Configuration
 ```nginx
 server {
         server_name login.plex-domain.com;
