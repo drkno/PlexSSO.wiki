@@ -34,7 +34,7 @@ services:
     # === Single sign on ===
     # List of Time Zones: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
     sso:
-        container_name: sso
+        container_name: plexsso
         image: drkno/plexsso:latest
         restart: unless-stopped
         environment:
