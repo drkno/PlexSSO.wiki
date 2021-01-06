@@ -10,36 +10,72 @@ Install the following applications before proceeding with this guide:
 * Nano: `sudo apt install nano`
 > Guide: [The Beginner's Guide to Nano](https://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/)
 # Getting Started
-## Step 1
 We will begin by running the following command to Download, Configure, and Start the Docker Container to run PlexSSOv2:
 ```bash
 docker run -p 4200:4200/tcp \
 --name plexsso \
 -ti drkno/plexsso:latest \
 --server 9ma2s71x24374b863a228hu4a0cb8551428c7eed \
---cookie-domain .plex-domain.com
+--cookie-domain .example-domain.com
 ```
 * **Replace `--server` with your own Plex Server Machine Identifier**.
 > You can get the Machine Identifier for your Plex Server by navigating to one of these URLs:\
-> http://plex-server:32400/ **OR** https://plex-domain.com/?X-Plex-Token=aIWbR7ww2Z75WDWX523W - **machineIdentifier**="x"
-* **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.plex-domain.com)**.
+> http://plex-server:32400/ **OR** https://example-domain.com/?X-Plex-Token=aIWbR7ww2Z75WDWX523W - **machineIdentifier**="x"
+* **Replace `--cookie-domain` with your domain (the above command will apply to all services running on *.example-domain.com)**.
+
+### Docker Compose
+In order to use the Docker Compose (**Recommended**) you have create a file named: `docker-compose.yaml`, you can create the file and edit the text with nano like this:
+`nano docker-compose.yaml`
+Add the following text to
+```bash
+version: '3.4'
+services:
+    # other services here *
+    # === Single sign on ===
+    # List of Time Zones: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+    sso:
+        container_name: sso
+        image: drkno/plexsso:latest
+        restart: unless-stopped
+        environment:
+            - TZ=America/New_York
+        volumes:
+            - /etc/localtime:/etc/localtime:ro
+            - ./config/sso:/config
+        command: -s 9ma2s71x24374b863a228hu4a0cb8551428c7eed -c .example-domain.com
+        stop_grace_period: 120s
+```
+Close and save with **CTRL+X**, **Y**, **Enter**. \
+Run the following: `sudo docker-compose up -d`
+## Step 1
+### Edit the Nginx Configuration File:
+```bash
+sudo nano /etc/nginx/nginx.conf
+```
+
+Add the following under `http {`:
+```nginx
+upstream sso_backend {
+        server 172.21.0.2:4200;
+}
+```
 
 ## Step 2
-Edit the Nginx Configuration with nano:
+Edit the Nginx Site Configuration:
 ```bash
 nano /etc/nginx/sites-enabled/default
 ```
 Add the following server block to your Nginx Configuration:
-### Cloudflare Nginx Configuration
+### Cloudflare Nginx Login Page Configuration
 ```nginx
 server {
-        server_name login.plex-domain.com;
+        server_name login.example-domain.com;
 
         client_max_body_size 0;
 
         location / {
                 # IP Address of Docker Container [docker inspect plexsso]
-                proxy_pass http://172.17.0.2:4200;
+                proxy_pass http://sso_backend;
                 proxy_http_version 1.1;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header Host $host;
@@ -75,10 +111,53 @@ server {
 }
 
 server {
-        server_name login.plex-domain.com;
+        server_name login.example-domain.com;
         listen 80;
-        return 301 https://login.plex-domain.com$request_uri;
+        return 301 https://login.example-domain.com$request_uri;
 }
 ```
+Close and save with **CTRL+X**, **Y**, **Enter**.
+
 ## Step 3
-Add **login.plex-domain.com** to your Domain Provider DNS and point it to this machines external IP Address.
+Add **login.example-domain.com** to your Domain Provider DNS and point it to this machines external IP Address.
+### Verify you can reach the address externally.
+![PlexSSOv2 Login Screen](https://i.imgur.com/Y4H8n3l.png)
+
+### Edit the Nginx Site Configuration:
+```bash
+sudo nano /etc/nginx/sites-enabled/default
+```
+Add the following under an existing `server {` block:
+```nginx
+# magic happens here
+set $sso_service sonarr;
+
+location = /api/v2/sso {
+        internal;
+        proxy_pass http://sso_backend;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-PlexSSO-For $sso_service;
+        proxy_set_header X-Upstream-Host $host;
+        proxy_set_header X-Upstream-Protocol $scheme;
+}
+
+error_page 401 = @autherror;
+error_page 403 = @autherror;
+location @autherror {
+        return 302 https://login.example.com/$sso_service$request_uri;
+}
+
+location ~ ^/api/v2/(login|logout|sso) {
+        proxy_pass http://sso_backend;
+        proxy_set_header X-PlexSSO-For $sso_service;
+        proxy_set_header X-PlexSSO-Original-URI $request_uri;
+        proxy_set_header X-Upstream-Host $host;
+        proxy_set_header X-Upstream-Protocol $scheme;
+}
+```
+Close and save with **CTRL+X**, **Y**, **Enter**.
+
+Add the following to an existing `location / {` block:
+```nginx
+auth_request /api/v2/sso;
+```
