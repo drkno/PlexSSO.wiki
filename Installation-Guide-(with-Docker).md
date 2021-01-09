@@ -11,7 +11,7 @@ Install the following applications before proceeding with this guide:
 > Guide: [The Beginner's Guide to Nano](https://www.howtogeek.com/howto/42980/the-beginners-guide-to-nano-the-linux-command-line-text-editor/)
 # Getting Started
 We will begin by running the following command to Download, Configure, and Start the Docker Container to run PlexSSOv2:
-```bash
+```yaml
 docker run -p 4200:4200/tcp \
 --name plexsso \
 -ti drkno/plexsso:latest \
@@ -27,7 +27,7 @@ docker run -p 4200:4200/tcp \
 In order to use the Docker Compose (**Recommended**) you have create a file named: `docker-compose.yaml`, you can create the file and edit the text with nano like this:
 `nano docker-compose.yaml`
 Add the following text to
-```bash
+```yaml
 version: '3.4'
 services:
     # other services here *
