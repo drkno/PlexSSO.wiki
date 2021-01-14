@@ -167,6 +167,7 @@ Example Sonarr Location Block:
 ```nginx
         location /sonarr {
         set $sso_service sonarr;
+        auth_request /api/v2/sso; # magic happens here
         proxy_pass http://192.168.0.24:8989/sonarr;
         proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
