@@ -129,35 +129,51 @@ sudo nano /etc/nginx/sites-enabled/default
 ```
 Add the following under an existing `server {` block:
 ```nginx
-# magic happens here
-set $sso_service sonarr;
-
 location = /api/v2/sso {
-        internal;
-        proxy_pass http://sso_backend;
-        proxy_set_header Content-Length "";
-        proxy_set_header X-PlexSSO-For $sso_service;
-        proxy_set_header X-Upstream-Host $host;
-        proxy_set_header X-Upstream-Protocol $scheme;
+    internal;
+
+#    if ($remote_addr ~ ^10.254.253.) {
+ #       return 200;
+  #  }
+
+    proxy_pass http://sso_backend;
+    proxy_set_header Content-Length "";
+    proxy_set_header X-PlexSSO-For $sso_service;
+    proxy_set_header X-PlexSSO-Original-URI $request_uri;
+    proxy_set_header X-Upstream-Host $host;
+    proxy_set_header X-Upstream-Protocol $scheme;
+#   include /config/nginx/common/proxy.conf;
 }
 
-error_page 401 = @autherror;
-error_page 403 = @autherror;
-location @autherror {
-        return 302 https://login.example.com/$sso_service$request_uri;
-}
-
-location ~ ^/api/v2/(login|logout|sso) {
-        proxy_pass http://sso_backend;
-        proxy_set_header X-PlexSSO-For $sso_service;
-        proxy_set_header X-PlexSSO-Original-URI $request_uri;
-        proxy_set_header X-Upstream-Host $host;
-        proxy_set_header X-Upstream-Protocol $scheme;
+error_page 401 = @error;
+error_page 403 = @error;
+location @error {
+    expires off;
+    #add_header Cache-Control "";
+    #more_clear_headers 'Cache-Control';
+    #more_clear_headers 'Expires';
+    return 302 https://login.example-domain.com/$sso_service$request_uri;
 }
 ```
 Close and save with **CTRL+X**, **Y**, **Enter**.
 
 Add the following to an existing `location / {` block:
 ```nginx
-auth_request /api/v2/sso;
+set $sso_service application; # Optional: Replace 'application' with sonarr/radarr
+auth_request /api/v2/sso; # magic happens here
+```
+
+Example Sonarr Location Block:
+```nginx
+        location /sonarr {
+        set $sso_service sonarr;
+        proxy_pass http://192.168.0.24:8989/sonarr;
+        proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header    X-Forwarded-Host    $server_name;
+            proxy_set_header    X-Forwarded-Proto   $scheme;
+            proxy_set_header    X-Forwarded-Ssl     on;
+            proxy_read_timeout      360s; # Timeout after # minutes
+        }
 ```
