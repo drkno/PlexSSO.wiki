@@ -12,7 +12,11 @@ cd ./PlexSSOv2/backend
 dotnet restore
 dotnet publish PlexSSO.sln -c Release -o build
 
-# To Run PlexSSOv2 Application:
+# To Run PlexSSOv2 Backend Application:
 cd ./build/
 dotnet PlexSSO.dll --config /config/
+
+# To Run Web UI (Login Page)
+cd ../../ui/
+yarn && yarn start
 ```
