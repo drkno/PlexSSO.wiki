@@ -14,7 +14,7 @@ dotnet publish PlexSSO.sln -c Release -o build
 
 # To Run PlexSSOv2 Backend Application:
 cd ./build/
-dotnet PlexSSO.dll --config /config/
+dotnet PlexSSO.dll --config /path/to/config/
 
 # To Run Web UI (Login Page)
 cd ../../ui/
